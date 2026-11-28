@@ -1,4 +1,5 @@
 # LLL lattice spectral stability
+Research record: [Certified non-hexagonal spectral stability in the lowest-Landau-level equation](https://supermatics.io/research/lll-lattice-stability).
 
 Davis Rens, SuperMatics Inc. Software for *Certified non-hexagonal spectral stability in the lowest-Landau-level equation*, SuperMatics Technical Report SM-TR-2026-02 (2026), [10.5281/zenodo.24326107](https://doi.org/10.5281/zenodo.24326107). The report has not been peer reviewed.
 
