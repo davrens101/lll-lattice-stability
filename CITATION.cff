@@ -5,14 +5,13 @@ type: software
 version: 1.0.0
 date-released: 2026-11-18
 doi: 10.5281/zenodo.24326109
-url: https://supermatics.io/research/lll-lattice-stability
+url: https://doi.org/10.5281/zenodo.24326107
 license: Apache-2.0
-repository-code: "https://github.com/SuperMatics-Inc/lll-lattice-stability"
+repository-code: "https://github.com/davrens101/lll-lattice-stability"
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: "SuperMatics Inc."
-    email: davis@supermatics.io
+    affiliation: "SuperMatics (acquired 2026)"
     orcid: https://orcid.org/0000-0001-5839-5197
 keywords:
   - lowest Landau level
@@ -25,7 +24,7 @@ preferred-citation:
   authors:
     - family-names: Rens
       given-names: Davis
-      affiliation: "SuperMatics Inc."
+      affiliation: "SuperMatics (acquired 2026)"
       orcid: https://orcid.org/0000-0001-5839-5197
   year: 2026
   doi: 10.5281/zenodo.24326107

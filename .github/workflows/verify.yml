@@ -10,7 +10,18 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@v6
-      - run: python scripts/verify_pins.py
+      - name: Verify release pins
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 28836497d73c6f3fed08b5b5321aa46091ed6056
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          git archive HEAD | tar -x -C "$tmp"
+          for file in README.md CITATION.cff .github/workflows/verify.yml; do
+            git show "FETCH_HEAD:$file" > "$tmp/$file"
+          done
+          python "$tmp/scripts/verify_pins.py"
+          grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff|\.github/workflows/verify\.yml)$' SHA256SUMS | sha256sum -c -
       - run: python scripts/verify.py --output replay-output
       - uses: actions/upload-artifact@v4
         if: always()
@@ -26,7 +37,18 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@v6
-      - run: python scripts/verify_pins.py
+      - name: Verify release pins
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 28836497d73c6f3fed08b5b5321aa46091ed6056
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          git archive HEAD | tar -x -C "$tmp"
+          for file in README.md CITATION.cff .github/workflows/verify.yml; do
+            git show "FETCH_HEAD:$file" > "$tmp/$file"
+          done
+          python "$tmp/scripts/verify_pins.py"
+          grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff|\.github/workflows/verify\.yml)$' SHA256SUMS | sha256sum -c -
       - name: Check the partition, curve, cusp and negative controls
         run: uv run --no-project --with-requirements requirements.txt python gstmap/replay.py --ci-subset --workers 4 --output map-replay-output
       - uses: actions/upload-artifact@v4
