@@ -1,4 +1,11 @@
 # LLL lattice spectral stability
+
+Reproduce interval checks for spectral stability of non-hexagonal lattices in the lowest-Landau-level equation.
+
+**Preprint, sole author: Davis Rens.** Lean covers the finite core only.
+
+[Reproduction commands](#reproduction)
+
 Research record: [Certified non-hexagonal spectral stability in the lowest-Landau-level equation](https://doi.org/10.5281/zenodo.24326107).
 
 Davis Rens, SuperMatics (acquired 2026). Software for *Certified non-hexagonal spectral stability in the lowest-Landau-level equation*, SuperMatics Technical Report SM-TR-2026-02 (2026), [10.5281/zenodo.24326107](https://doi.org/10.5281/zenodo.24326107). The report has not been peer reviewed.
@@ -57,3 +64,5 @@ Both projects use Lean 4.35.0 and Mathlib v4.35.0 at revision `56a005855ea17e0b0
 D.R. conceived and directed the programme, selected and framed the problems, orchestrated the research and the verification, wrote and edited the manuscript extensively, and reviewed the full manuscript and its arguments in depth. He takes responsibility for the final work.
 
 Under Davis Rens’s direction and review, AI agents generated proofs, computer-assisted certificates, code, Lean sources and manuscript drafts and edits. Other AI agents checked the results; these checks were separate from generation, not independent human derivations. The recorded model labels were Anthropic Claude Opus 5.5, Anthropic Claude Sonnet 5.5 and OpenAI GPT-6.1 Sol. A separate map check was labelled `anthropic/claude-sonnet-5-5`. The actual models were not independently verified, and the model for an earlier finite-torus check was not recorded. Agreement among models is not proof. No AI agent is an author.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
