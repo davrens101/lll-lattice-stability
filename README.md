@@ -1,7 +1,7 @@
 # LLL lattice spectral stability
 Research record: [Certified non-hexagonal spectral stability in the lowest-Landau-level equation](https://doi.org/10.5281/zenodo.24326107).
 
-Davis Rens, SuperMatics (acquired 2026) Software for *Certified non-hexagonal spectral stability in the lowest-Landau-level equation*, SuperMatics Technical Report SM-TR-2026-02 (2026), [10.5281/zenodo.24326107](https://doi.org/10.5281/zenodo.24326107). The report has not been peer reviewed.
+Davis Rens, SuperMatics (acquired 2026). Software for *Certified non-hexagonal spectral stability in the lowest-Landau-level equation*, SuperMatics Technical Report SM-TR-2026-02 (2026), [10.5281/zenodo.24326107](https://doi.org/10.5281/zenodo.24326107). The report has not been peer reviewed.
 
 Software version 1.0.0: [10.5281/zenodo.24326109](https://doi.org/10.5281/zenodo.24326109). Source: [davrens101/lll-lattice-stability](https://github.com/davrens101/lll-lattice-stability).
 
@@ -21,8 +21,10 @@ One interval implementation checks the S leaves. Separate floating-point code sa
 
 Install Git, Python 3.12+, [uv](https://docs.astral.sh/uv/) and, for formal checks, [elan](https://github.com/leanprover/elan).
 
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
+
 ```sh
-python scripts/verify_pins.py
+grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff|\.github/workflows/verify\.yml)$' SHA256SUMS | sha256sum -c -
 python scripts/verify.py --output replay-output
 uv run --no-project --with-requirements requirements.txt python gstmap/replay.py --evidence --workers 2 --output map-output
 uv run --no-project --with-requirements requirements.txt python figures/plot_partial_map.py --output-dir figure-output
